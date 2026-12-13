@@ -129,4 +129,4 @@ function animateRDMA(section) {
         }
     });
 }
-animateRDMA(document.getElementById("rdma-example"));
+// animateRDMA(document.getElementById("rdma-example")); // replaced by keyframes in defence.js

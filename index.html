@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-	<title>CAV 2026 Presentation</title>
+	<title>PhD Defence – Stephan Spengler</title>
 
 	<!-- reveal.js stylesheets -->
 	<link rel="stylesheet" href="reveal-js/reset.css">
@@ -22,39 +22,678 @@
 	<script src="reveal-js/plugin/search/search.js" defer></script>
 	<script src="reveal-js/plugin/zoom/zoom.js" defer></script>
 
+	<!-- keyframe animations: must run before Reveal.initialize (init.js), so that
+	     their generated fragments exist when reveal reads the URL hash -->
+	<script src="defence.js" defer></script>
+
 	<!-- uu theme stylesheet and script -->
 	<link rel="stylesheet" href="theme-uu/theme-uu.css">
 	<script src="theme-uu/init.js" defer></script>
 
 	<!-- custom stylesheets and scripts -->
 	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="defence.css">
 	<script src="animation.js" defer></script>
 </head>
 
 <body>
+	<!-- shared arrowhead for the trace arrows (Robustness, Normal Form Structure) -->
+	<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+		<defs>
+			<marker id="trace-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5"
+				orient="auto">
+				<path d="M 0 0 L 10 5 L 0 10 z" fill="#333" />
+			</marker>
+		</defs>
+	</svg>
 	<div class="reveal">
 		<div class="slides">
+
+			<!-- ============================== OPENING ============================== -->
+
 			<section class="title">
 				<img class="logo" src="./theme-uu/uu-logo-colour-gray.svg" alt="Logo">
 				<div class="content">
-					<h2>On the Verification Problem<br/>of RDMA programs</h2>
-					<h4>(Remote Direct Memory Access)</h4>
-					<br>
+					<h2>Algorithmic Verification<br>of Concurrent Systems</h2>
+					<h4>Decidability and Complexity<br>under Weak Memory Semantics</h4>
 					<br>
 					<br>
 					<br>
 					<div>Stephan Spengler</div>
 					<div style="font-size: smaller">Uppsala University, Sweden</div>
-					<div>July 2026</div>
+					<div>16 December 2026</div>
 				</div>
+				<aside class="notes">
+					<ul>
+						<li>thank Roland</li>
+						<li>~18 min</li>
+					</ul>
+				</aside>
 			</section>
-			<section id="rdma-example">
+
+			<section>
+				<div class="fill-center">
+					<div class="statement">
+						Weak-memory semantics exhibit<br>
+						<em>structural regularities</em><br>
+						that can be exploited <em>algorithmically</em>.
+					</div>
+					<div class="statement-sub">
+						<span class="chip fragment" data-fragment-index="0">decidable | undecidable</span>
+						<span class="chip fragment" data-fragment-index="1">complexity classes</span>
+						<span class="chip fragment" data-fragment-index="2">verification algorithms</span>
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>Roland: weak memory is hard
+							<ul>
+								<li>more behaviours · unbounded buffers · ∞ states</li>
+							</ul>
+						</li>
+						<li>but not arbitrary: structure</li>
+						<li>▶ which problems decidable?</li>
+						<li>▶ of those: which complexity?</li>
+						<li>▶ concrete algorithm</li>
+						<li>each part: why hard → structure → result</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="papers">
+				<h2>Papers</h2>
+				<div class="paper-row">
+					<div class="paper-group">
+						<div class="group-label">TSO</div>
+						<div class="papers">
+							<figure class="paper">
+								<div class="num">I</div>
+								<img src="papers/paper-1.png" alt="Paper I">
+								<div class="topic">parameterised<br>verification</div>
+								<div class="structure fragment" data-fragment-index="0">written values stay available
+								</div>
+							</figure>
+							<figure class="paper fragment dim" data-fragment-index="1">
+								<div class="num">II</div>
+								<img src="papers/paper-2.png" alt="Paper II">
+								<div class="topic">games:<br>shared control</div>
+								<div class="structure fragment" data-fragment-index="0">buffers can be flushed</div>
+							</figure>
+							<figure class="paper fragment dim" data-fragment-index="1">
+								<div class="num">III</div>
+								<img src="papers/paper-3.png" alt="Paper III">
+								<div class="topic">games:<br>separate control</div>
+								<div class="structure fragment" data-fragment-index="0">one thread suffices</div>
+							</figure>
+						</div>
+					</div>
+					<div class="paper-group">
+						<div class="group-label">RDMA</div>
+						<div class="papers">
+							<figure class="paper">
+								<div class="num">IV</div>
+								<img src="papers/paper-4.png" alt="Paper IV">
+								<div class="topic">reachability,<br>robustness</div>
+								<div class="structure fragment" data-fragment-index="0">violations have a normal form
+								</div>
+							</figure>
+						</div>
+					</div>
+					<div class="paper-group dashed">
+						<div class="group-label">many models</div>
+						<div class="papers">
+							<figure class="paper fragment dim" data-fragment-index="1">
+								<div class="num">V</div>
+								<img src="papers/paper-5.png" alt="Paper V">
+								<div class="topic">robustness<br><span class="review">under review</span></div>
+								<div class="structure fragment" data-fragment-index="0">SC executions have bounded
+									pathwidth</div>
+							</figure>
+						</div>
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>I: parameterised TSO + data types</li>
+						<li>II, III: TSO games
+							<ul>
+								<li>II shared control · III separated</li>
+							</ul>
+						</li>
+						<li>IV: RDMA reachability + robustness</li>
+						<li>V: many models · PLDI, under review · not in thesis</li>
+						<li>▶ one structure each → back at the end</li>
+						<li>▶ talk: I + IV · discussion: I–IV</li>
+					</ul>
+				</aside>
+			</section>
+
+			<!-- ============================== PAPER I ============================== -->
+
+			<section class="section-slide">
+				<div class="fill-center">
+					<div class="paper-num">PAPER I</div>
+					<h2>Parameterised Verification<br>under TSO with Data Types</h2>
+					<div class="venue">TACAS 2023</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>Parosh, Faouzi, Florian Furbach, Adwait Godbole, Yacoub Hendi, Shankara Krishna</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>The Problem</h2>
+				<div class="problem">
+					<div class="card-stack">
+						<div class="tcard" style="left: 0px; top: 0px;"></div>
+						<div class="tcard" style="left: 30px; top: 30px;"></div>
+						<div class="tcard" style="left: 60px; top: 60px;"></div>
+						<div class="tcard" style="left: 90px; top: 90px;">
+							<div class="tcard-head">
+								<span>thread</span>
+								<div class="adt-stack"><span></span><span></span><span></span></div>
+							</div>
+							<div class="mini-buffer"><span>⟨x = 1⟩</span><span>⟨y = 0⟩</span><span>⟨x = 2⟩</span></div>
+							<div class="small muted">same code for every thread</div>
+						</div>
+						<div class="times-n">× N</div>
+					</div>
+					<div class="problem-mem">
+						<div class="oval" style="top: 80cqh"></div>
+						<div class="straight center"><code>x</code><br><code>y</code></div>
+						<div class="oval center" style="top: 0cqh">Memory</div>
+					</div>
+					<ul class="problem-labels">
+						<li class="fragment">unboundedly many <em>threads</em></li>
+						<li class="fragment">unbounded <em>buffers</em></li>
+						<li class="fragment">unbounded <em>data</em><br><span class="small muted">counter, stack, Petri
+								net, …</span></li>
+					</ul>
+				</div>
+				<div class="problem-question fragment">Is there some N for which a thread reaches a bad state?</div>
+				<aside class="notes">
+					<ul>
+						<li>N copies, same code, TSO</li>
+						<li>+ own data type per thread</li>
+						<li>▶ threads ▶ buffers ▶ data: all unbounded</li>
+						<li>▶ some N → bad state?</li>
+						<li>no data: PSpace-c (Abdulla, Atig, Rezvan, POPL'20)</li>
+						<li>→ with data types?</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>An Example</h2>
+				<div class="example-shared">shared: <code>x = 0</code>, <code>y = 0</code></div>
+				<div class="example">
+					<div class="code">
+						<div>if y == 0:</div>
+						<div> y = 1</div>
+						<div> x = 1</div>
+						<div>elif x == 1:</div>
+						<div> x = 0</div>
+						<div> assert(x == 0)</div>
+					</div>
+				</div>
+				<div class="problem-question fragment" style="margin-top: 50px;">Can the assertion fail?</div>
+				<aside class="notes">
+					<ul>
+						<li>one program · N threads · all 0</li>
+						<li>assert right after x = 0</li>
+						<li>▶ can it fail?</li>
+						<li>cf. Roland's Dekker: writes wait in buffers</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="pivot-hard">
+				<h2>Why Is This Hard?</h2>
+				<div class="pv"></div>
+				<aside class="notes">
+					<ul>
+						<li>▶×3 T1: if-branch · y = 1, x = 1</li>
+						<li>▶×2 both → memory</li>
+						<li>▶×3 T2: elif · reads x = 1 · x = 0</li>
+						<li>▶ x = 0 → memory · T2 needs x = 1 again</li>
+						<li>▶ T3 early: overwritten too ✗</li>
+						<li>▶ T3 when needed?</li>
+						<li>▶ reads y = 1: wrong branch ✗</li>
+						<li>exact interleaving · N unbounded: how to reason?</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="pivot-clones">
+				<h2>Clones</h2>
+				<div class="pv"></div>
+				<aside class="notes">
+					<ul>
+						<li>▶×3 T1′ copies T1</li>
+						<li>▶ both: y = 1 → memory</li>
+						<li>▶ T1: x = 1 → memory · T1′ pauses, x = 1 at head</li>
+						<li>▶×3 T2: elif · x = 0</li>
+						<li>▶ x = 1 overwritten</li>
+						<li>▶ T1′ releases x = 1</li>
+						<li>▶ assertion fails</li>
+						<li>▶ in memory once ⇒ available again, any time, any number of times</li>
+						<li>not TSO-specific</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>The Pivot Abstraction</h2>
+				<div class="cite">Abdulla, Atig, Rezvan · POPL 2020</div>
+				<div class="pivot-question">
+					What can a thread do, with unlimited <em>clones</em> of all threads seen so far?
+					<div class="muted">a round ends at the first update of a <em>new</em> message</div>
+				</div>
+				<div class="rounds">
+					<div class="round fragment" data-fragment-index="0">
+						<div class="rh">round 1</div>
+						<div>reads <code class="init">y = 0</code></div>
+						<div>if-branch</div>
+						<div class="rn">new: <code>⟨y = 1⟩</code></div>
+					</div>
+					<div class="round fragment" data-fragment-index="1">
+						<div class="rh">round 2</div>
+						<div>reads <code class="init">y = 0</code> <em>still</em></div>
+						<div>if-branch</div>
+						<div class="rn">new: <code>⟨x = 1⟩</code></div>
+					</div>
+					<div class="round fragment" data-fragment-index="2">
+						<div class="rh">round 3</div>
+						<div>reads <code class="clone">y = 1</code> <code class="clone">x = 1</code></div>
+						<div>elif-branch</div>
+						<div class="rn">new: <code>⟨x = 0⟩</code></div>
+					</div>
+					<div class="round final fragment" data-fragment-index="3">
+						<div class="rh">final round</div>
+						<div>reads <code class="clone">y = 1</code> <code class="clone">x = 1</code></div>
+						<div>elif-branch</div>
+						<div><code>x = 0</code> → memory</div>
+						<div>reads <code class="clone">x = 1</code></div>
+						<div><em>assertion fails</em></div>
+					</div>
+				</div>
+				<div class="first-updates">
+					<span class="muted fragment" data-fragment-index="0">first-update sequence:</span>
+					<code class="fragment" data-fragment-index="0">⟨y = 1⟩</code>
+					<span class="arrow-row fragment" data-fragment-index="1">→</span>
+					<code class="fragment" data-fragment-index="1">⟨x = 1⟩</code>
+					<span class="arrow-row fragment" data-fragment-index="2">→</span>
+					<code class="fragment" data-fragment-index="2">⟨x = 0⟩</code>
+				</div>
+				<div class="round-legend fragment" data-fragment-index="0"><code class="init">initial value</code> <code
+						class="clone">from a clone</code></div>
+				<div class="pivot-gains">
+					<div class="fragment" data-fragment-index="4">messages stay available · initial values can be
+						<em>lost</em></div>
+					<div class="fragment" data-fragment-index="5">unbounded threads and buffers <span
+							class="arrow-row">→</span> <em>finite</em> bookkeeping</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>prior work: Abdulla, Atig, Rezvan</li>
+						<li>question: what can a thread do, given clones of earlier rounds?</li>
+						<li>round ends at first update of a new message (paper: provider)</li>
+						<li>each round adds one message to the first-update sequence (FUS)</li>
+						<li>▶ R1: y = 0 → if → ⟨y = 1⟩</li>
+						<li>▶ R2: y = 0 still readable → if → ⟨x = 1⟩</li>
+						<li>▶ R3: y = 1, x = 1 from clones → elif → ⟨x = 0⟩</li>
+						<li>▶ final: elif, flush x = 0, x = 1 from clone → fails</li>
+						<li>▶ messages stay · initial values get lost
+							<ul>
+								<li>most of the bookkeeping</li>
+								<li>FUS: seen x = 1 ⇒ no initial y = 0 (y = 1 before x = 1)</li>
+							</ul>
+						</li>
+						<li>▶ ≤ one round per message · pointers into first updates</li>
+						<li>not: threads running one after another</li>
+						<li>TSO part: FIFO; write visible only with all older ones → ranks</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>Adding Data Types</h2>
+				<div class="cite"><span class="tag">our contribution</span></div>
+				<div class="rm-difficulty fragment" data-fragment-index="0">pivot bookkeeping: finite, but
+					<em>exponentially large</em></div>
+				<div class="rm-row">
+					<div class="rm-box">
+						<h4>parameterised TSO</h4>
+						<div>N threads</div>
+						<div>+ data type <em>per thread</em></div>
+					</div>
+					<div class="rm-arrows fragment" data-fragment-index="1">
+						<div class="big">⇄</div>
+						<div>polynomial time</div>
+						<div>both directions</div>
+					</div>
+					<div class="rm-box fragment" data-fragment-index="1">
+						<h4>register machine</h4>
+						<div>finite control</div>
+						<div class="regs"><span>r₁</span><span>r₂</span><span>…</span><span>rₖ</span></div>
+						<div>+ <em>one</em> data type</div>
+						<div class="rm-tag">succinct · polynomial size</div>
+					</div>
+					<div class="rm-routes">
+						<div class="rm-route fragment" data-fragment-index="2">
+							<span class="rm-fork">↗</span>
+							<div class="rm-use">
+								<h4>succinct</h4>
+								<div>keep the registers</div>
+								<div class="rm-tag">
+									<div>none · counter · Petri net · (stack)</div>
+								</div>
+							</div>
+						</div>
+						<div class="rm-route fragment" data-fragment-index="3">
+							<span class="rm-fork">↘</span>
+							<div class="rm-use">
+								<h4>explicit</h4>
+								<div>registers → control states</div>
+								<div><em>finite-state machine</em> + data type</div>
+								<div class="rm-tag">
+									<div>exponential size</div>
+									<div>(stack) · multistack · higher-order</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>our contribution</li>
+						<li>▶ bookkeeping finite but exponential (explicit)
+							<ul>
+								<li>× data type ⇒ blow-up</li>
+							</ul>
+						</li>
+						<li>▶ register machine = succinct representation
+							<ul>
+								<li>bounded registers + one data type</li>
+								<li>poly reductions both ways</li>
+								<li>many data types → one (one round at a time)</li>
+							</ul>
+						</li>
+						<li>▶ succinct: work on the registers directly
+							<ul>
+								<li>PSpace upper bounds (none, counter)</li>
+								<li>Petri net: registers → places</li>
+								<li>stack lower bound: registers hold n FSA states</li>
+							</ul>
+						</li>
+						<li>▶ explicit: registers into control states
+							<ul>
+								<li>finite-state machine + data type, exponential</li>
+								<li>upper bounds via known results (stack: PDA)</li>
+							</ul>
+						</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>Bookkeeping in Registers</h2>
+				<div class="rm-difficulty">parameterised TSO <span class="arrow-row">→</span> register machine</div>
+				<div class="first-updates enc-fus fragment" data-fragment-index="0">
+					<span class="muted">first-update sequence:</span>
+					<code>⟨y = 1⟩</code> <span class="arrow-row">→</span> <code>⟨x = 1⟩</code> <span
+						class="arrow-row">→</span> <code>⟨x = 0⟩</code>
+				</div>
+				<div class="enc-down fragment" data-fragment-index="0">⇓</div>
+				<div class="reg-row fragment" data-fragment-index="0">
+					<span class="reg"><span class="rn">rk⟨y = 1⟩</span><span class="rv">1</span></span>
+					<span class="reg"><span class="rn">rk⟨x = 1⟩</span><span class="rv">2</span></span>
+					<span class="reg"><span class="rn">rk⟨x = 0⟩</span><span class="rv">3</span></span>
+					<span class="reg-gap"></span>
+					<span class="reg"><span class="rn">rk(y)</span><span class="rv">1</span></span>
+					<span class="reg"><span class="rn">rk(x)</span><span class="rv">2</span></span>
+				</div>
+				<div class="enc-cap fragment" data-fragment-index="0">one rank per message · first update per variable ·
+					guessed at the start</div>
+				<div class="reg-row enc-rest fragment" data-fragment-index="1">
+					<span class="reg name-only"><span class="rn">φ<sub>P</sub></span></span>
+					<span class="reg name-only"><span class="rn">φ<sub>E</sub></span></span>
+					<span class="reg name-only"><span class="rn">φ<sub>L</sub>(x)</span></span>
+					<span class="reg name-only"><span class="rn">φ<sub>L</sub>(y)</span></span>
+					<span class="reg name-only"><span class="rn">Lw(x)</span></span>
+					<span class="reg name-only"><span class="rn">Lw(y)</span></span>
+				</div>
+				<div class="enc-cap fragment" data-fragment-index="1">pointers · last own writes · local state <span
+						class="arrow-row">→</span> control state</div>
+				<div class="enc-rule fragment" data-fragment-index="2">
+					<div>read <code>x = 1</code> from a clone <span class="arrow-row">⇒</span> φ<sub>E</sub> ≥ rk⟨x = 1⟩
+						= 2</div>
+					<div>read initial <code>y = 0</code> needs rk(y) &gt; φ<sub>E</sub> <span class="arrow-row">⇒</span>
+						<em>blocked</em></div>
+				</div>
+				<div class="enc-sum fragment" data-fragment-index="3">registers linear in #messages, small values <span
+						class="arrow-row">→</span> <em>polynomial size</em></div>
+				<aside class="notes">
+					<ul>
+						<li>first direction: pivot view → registers</li>
+						<li>▶ FUS: exponentially many sequences
+							<ul>
+								<li>→ one rank register per message (0 = unranked)</li>
+								<li>+ per variable: rank of its first update</li>
+								<li>rank initializer guesses ranks at the start</li>
+							</ul>
+						</li>
+						<li>▶ pointers φ<sub>P</sub>, φ<sub>E</sub>, φ<sub>L</sub>(x), last writes Lw(x): one register
+							each
+							<ul>
+								<li>local state → control · data type → the one instance</li>
+							</ul>
+						</li>
+						<li>▶ pivot rules = register tests
+							<ul>
+								<li>same story as on the pivot slide: seen x = 1 ⇒ no initial y = 0</li>
+								<li>clone read: φ<sub>E</sub> := max(φ<sub>E</sub>, φ<sub>L</sub>(x), rk)</li>
+							</ul>
+						</li>
+						<li>▶ #registers linear in #messages · domain 0 … #messages + 1 ⇒ poly size</li>
+						<li>next round: reset pointers, φ<sub>P</sub>++</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>The Other Direction</h2>
+				<div class="rm-difficulty">register machine <span class="arrow-row">→</span> parameterised TSO</div>
+				<div class="cite od-cite">as for 1-safe Petri nets in Abdulla, Atig, Rezvan · POPL 2020</div>
+				<div class="od-scene">
+					<div class="od-stack">
+						<div class="tcard fragment" data-fragment-index="0" style="left: 0px; top: 0px;"></div>
+						<div class="tcard fragment" data-fragment-index="0" style="left: 25px; top: 25px;"></div>
+						<div class="tcard" style="left: 50px; top: 50px;">
+							<div>runs the <em>register machine</em></div>
+							<div class="mini-buffer fragment" data-fragment-index="1"><span>⟨r₁ = 3⟩</span><span>⟨r₂ = 1⟩</span></div>
+						</div>
+						<div class="times-n fragment" data-fragment-index="0">× N</div>
+					</div>
+					<div class="od-arrow">→</div>
+					<div class="problem-mem od-mem">
+						<div class="oval" style="top: 80cqh"></div>
+						<div class="straight center">
+							<div class="od-states">
+								<div class="fragment fade-out" data-fragment-index="0"><code>r₁ = 3</code><code>r₂ = 1</code></div>
+								<div class="fragment current-visible" data-fragment-index="0"><code class="bad">r₁ = 7</code><code>r₂ = 1</code></div>
+								<div class="fragment" data-fragment-index="1"><code>r₁ = ⊥</code><code>r₂ = ⊥</code></div>
+							</div>
+						</div>
+						<div class="oval center" style="top: 0cqh">Memory</div>
+					</div>
+				</div>
+				<div class="od-caption">
+					<div class="fragment fade-out" data-fragment-index="0">register machine = <em>one-thread</em> program: easy?</div>
+					<div class="fragment current-visible" data-fragment-index="0">every thread runs the same code <span class="arrow-row">→</span> threads <em>interfere</em></div>
+					<div class="fragment" data-fragment-index="1">TSO: register writes stay in the <em>own buffer</em></div>
+				</div>
+				<div class="od-roles fragment" data-fragment-index="2">
+					<span class="od-role"><em>simulator</em> runs the machine</span>
+					<span class="od-role"><em>scheduler</em> ends the simulation</span>
+					<span class="od-role"><em>verifier</em> memory still ⊥?</span>
+				</div>
+				<div class="od-leak fragment" data-fragment-index="2">a register write that reaches memory is <em>detected</em></div>
+				<div class="od-sc fragment" data-fragment-index="3">under SC: no buffers <span class="arrow-row">→</span> every write visible at once <span class="arrow-row">→</span> <em>does not work</em></div>
+				<aside class="notes">
+					<ul>
+						<li>cuttable · my part</li>
+						<li>same idea as POPL'20 lower bound (1-safe Petri nets)</li>
+						<li>RM = one-thread program (a transition system) · registers → shared variables · easy?</li>
+						<li>▶ parameterised: N copies of the same code
+							<ul>
+								<li>other threads write the same variables → wrong register values</li>
+							</ul>
+						</li>
+						<li>▶ TSO: keep register writes in the own buffer
+							<ul>
+								<li>read-own-write ⇒ private registers</li>
+								<li>memory keeps ⊥ (outside the register domain)</li>
+							</ul>
+						</li>
+						<li>▶ but buffers may flush at any time → roles
+							<ul>
+								<li>scheduler ends simulation phase · verifier: all registers still ⊥</li>
+								<li>simulator finishes only after verification ⇒ leak detected</li>
+							</ul>
+						</li>
+						<li>▶ SC: no buffering → nowhere to hide the registers</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>Results</h2>
+				<div class="results-head">plug in a data type <span class="arrow-row">→</span> get its complexity</div>
+				<div class="results-grid">
+					<div class="results-col fragment">
+						<h4>PSpace</h4>
+						<div class="how">tight bounds</div>
+						<div class="res">no data type <span class="cls">PSpace</span><span class="rep">succinct</span>
+						</div>
+						<div class="res">counter <span class="cls">PSpace</span><span class="rep">succinct</span><span
+								class="star">★</span></div>
+					</div>
+					<div class="results-col fragment">
+						<h4>beyond PSpace</h4>
+						<div class="how">tight bounds</div>
+						<div class="res">stack <span class="cls">ExpTime</span><span class="rep">upper explicit · lower
+								succinct</span><span class="star">★</span></div>
+						<div class="res">Petri net <span class="cls">ExpSpace</span><span class="rep">succinct</span>
+						</div>
+						<div class="res">ordered multistack <span class="cls">2-ExpTime</span><span
+								class="rep">explicit</span></div>
+					</div>
+					<div class="results-col fragment">
+						<h4>higher-order</h4>
+						<div class="how">gap of one exponential</div>
+						<div class="res">higher-order stack <span class="cls">(<i class="nv">n</i>−1)-ExpTime … <i
+									class="nv">n</i>-ExpTime</span><span class="rep">explicit</span></div>
+						<div class="res">higher-order counter <span class="cls">(<i class="nv">n</i>−2)-ExpSpace
+								…<br>(<i class="nv">n</i>−1)-ExpSpace</span><span class="rep">explicit</span></div>
+					</div>
+					<div class="results-col fragment">
+						<h4>well-structured</h4>
+						<div class="how">decidability</div>
+						<div class="res">WSTS data types <span class="cls">decidable</span></div>
+					</div>
+				</div>
+				<div class="results-legend fragment">★ custom argument · otherwise: existing results for the single
+					machine</div>
+				<aside class="notes">
+					<ul>
+						<li>main message: many data types, minimal effort</li>
+						<li>tags: which representation the bound uses</li>
+						<li>▶ PSpace: none, counter · upper bound succinct
+							<ul>
+								<li>★ counter: values ≤ n² → binary registers</li>
+							</ul>
+						</li>
+						<li>▶ beyond PSpace, tight
+							<ul>
+								<li>★ stack ExpTime · upper explicit (PDA, exp. states, poly check) · lower succinct
+									(registers = n FSA states, PDA ∩ FSAs)</li>
+								<li>Petri net ExpSpace · registers → places, still poly</li>
+								<li>ordered multistack 2-ExpTime · explicit</li>
+							</ul>
+						</li>
+						<li>▶ higher-order: lower bound from data type alone, upper explicit → the gap</li>
+						<li>▶ WSTS: decidable</li>
+						<li>▶ ★ custom · rest: known single-machine results</li>
+					</ul>
+				</aside>
+			</section>
+
+			<!-- ============================== PAPER IV ============================== -->
+
+			<section class="section-slide">
+				<div class="fill-center">
+					<div class="paper-num">PAPER IV</div>
+					<h2>On the Verification Problem<br>of RDMA Programs</h2>
+					<div class="venue">CAV 2026</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>Parosh, Faouzi, Govind Rajanbabu</li>
+						<li>RDMA = Remote Direct Memory Access</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="classical-data-flow">
+				<h2>Classical Data Flow</h2>
+				<div style="container-type: size;">
+					<div style="position: relative;">
+						<img src="classical.svg" style="width: 100%;" alt="classical data flow">
+						<img class="file" id="file0" src="file-icon.svg" alt="">
+						<img class="file" id="file1" src="file-icon.svg" alt="">
+						<img class="file" id="file2" src="file-icon.svg" alt="">
+						<img class="file" id="file3" src="file-icon.svg" alt="">
+						<img class="file" id="file4" src="file-icon.svg" alt="">
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>▶×3 copies: app → OS → NIC → other side</li>
+						<li>CPU on both sides</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="rdma-data-flow">
+				<h2>Remote Direct Memory Access</h2>
+				<div style="container-type: size;">
+					<div style="position: relative;">
+						<img src="rdma.svg" style="width: 100%;" alt="RDMA data flow">
+						<img class="file" id="file0" src="file-icon.svg" alt="">
+						<img class="file" id="file1" src="file-icon.svg" alt="">
+						<img class="file" id="file4" src="file-icon.svg" alt="">
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>▶ NIC writes directly into remote memory</li>
+						<li>no CPU, no OS</li>
+						<li>data centres, HPC</li>
+						<li>queue pairs → own weak memory model</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="rdma-example" class="scaled">
 				<h2>Example RDMA Execution</h2>
 				<div class="columns" style="min-height: 24rem; padding-top: 2rem;">
 					<div style="position: relative; container-type: size;">
 						<div class="oval" style=" top: 80cqh"></div>
 						<div class="straight center">
-							<code id="var-x">x = 0</code>
+							<code id="var-x">x = 1</code>
 							<br>
 							<code id="var-y">y = 0</code>
 						</div>
@@ -92,166 +731,620 @@
 				</div>
 				<br>
 				<div id="event-sequence"></div>
-			</section>
-			<section>
-				<h2>Control State Reachability</h2>
-				<br>
-				<div>
-					<div class="fragment" data-fragment-index="0">
-						<span style="display: inline-block; width: 8rem;">Show:</span> RDMA state reachability is <em>undecidable</em>
-						<br>
-						<span style="display: inline-block; width: 8rem;">Idea:</span> use RDMA buffers to simulate a <em>perfect message channel</em>
-					</div>
-					<ul class="fragment" data-fragment-index="1">
-						<li>ensure exactly-once delivery (prevent message <em>loss</em> and <em>duplication</em>)</li>
-					</ul>
-					<div class="columns" style="container-type: size;">
-						<ul style="flex: 1;">
-							<li class="fragment" data-fragment-index="2">reduction from PCP<br/>(<em>Post's Correspondence Problem</em>)</li>
-							<li class="fragment" data-fragment-index="3">synchronisation <em>not needed</em><br>(rfence, poll)</li>
-						</ul>
-						<img class="fragment" data-fragment-index="2" src="pcp.svg" alt="Post's Correspondence Problem" width="40%" height="100%" style="flex: 0;">
-					</div>
-				</div>
-			</section>
-			<section>
-				<h2>Robustness</h2>
-				<div class="code" style="position:absolute; right: 0; bottom: 0;">
-					<div>y := <span class="bar">w</span></div>
-					<div><span class="bar">z</span> := x</div>
-					<div>x := 2</div>
-				</div>
-				<div class="fragment">
-					<span style="width: 12rem; display: inline-block;">
-						RDMA:
-					</span>
-					<code>
-						R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)
-					</code>
-				</div>
-				<span class="fragment">
-					<img src="arrows.svg" style="margin: -1rem; padding-left: 35rem; height: 4.25rem;">
-					<br>
-					<div>
-						<span style="width: 12rem; display: inline-block;">
-							SC:
-						</span>
-						<code>
-							R(w, 1) W(y, 1) R(x, 0) W(z, 0) W(x, 2)
-						</code>
-					</div>
-				</span>
-				<br>
-				<ul>
-					<li class="fragment">prevent / detect <em>unexpected</em> behaviour</li>
-					<span class="fragment">
-						<li>focus on <em>observable</em> behaviour</li>
-						<ul>
-							<li>values of read/write operations</li>
-							<li>order of write operations (per variable)</li>
-						</ul>
-					</span>
-				</ul>
-			</section>
-			<section>
-				<h2>Normal Form Construction</h2>
-				<div style="position: relative;">
+				<aside class="notes">
 					<ul>
-						<li class="fragment">
-							requirement: minimal violation
-							<br>
-							<code class="fragment">
-								R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)
-							</code>
-						</li>
-						<li class="fragment">
-							identify and remove maximal event
-							<br>
-							<code class="fragment">
-								R(w, 1) <span style="color: lightgray;">W(x, 2)</span> R(x, 2) W(z, 2) W(y, 1)
-							</code>
-						</li>
-						<li class="fragment">
-							order in a sequentially consistent way
-							<br>
-							<code class="fragment">
-								R(w, 1) W(y, 1) R(x, 0) W(z, 0)
-							</code>
-						</li>
-						<li class="fragment">
-							reinsert maximal event
-							<br>
-							<code class="fragment">
-								R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)
-							</code>
-						</li>						
+						<li>two nodes · overline = remote · initially x = 1 (as in the thesis)</li>
+						<li>▶ get issued (y := w̄)</li>
+						<li>▶ request → remote</li>
+						<li>▶ reads w = 1 · answer queued</li>
+						<li>▶ put issued (z̄ := x)</li>
+						<li>▶ x := 2 overtakes the put</li>
+						<li>▶ put reads x = 2</li>
+						<li>▶ z = 2 written remotely</li>
+						<li>▶ y = 1 written locally</li>
+						<li>queues unbounded · no arrival notice</li>
 					</ul>
-					<div class="code" style="position:absolute; right: -10%; bottom: 0;">
-						<div>y := <span class="bar">w</span></div>
-						<div><span class="bar">z</span> := x</div>
-						<div>x := 2</div>
+				</aside>
+			</section>
+
+			<section class="scaled">
+				<h2>Reachability</h2>
+				<div class="lead fragment" data-fragment-index="0">
+					RDMA reachability is <em>undecidable</em>
+					<div class="muted">idea: queue pairs simulate a <em>perfect channel</em></div>
+				</div>
+				<div class="problems-row fragment" data-fragment-index="1">
+					<span>difficulty: messages can be</span>
+					<span class="chip">lost (overwritten)</span>
+					<span class="chip">read twice</span>
+				</div>
+				<div class="columns reach-cols">
+					<ul class="compact" style="flex: 1;">
+						<li class="fragment" data-fragment-index="2">erase after reading,<br><em>alternating bit</em>
+							protocol</li>
+						<li class="fragment" data-fragment-index="3">reduction from PCP <span
+								class="small muted">(Post's Correspondence Problem)</span></li>
+						<li class="fragment" data-fragment-index="4">no fences, polls, or remote reads needed</li>
+					</ul>
+					<img class="fragment reach-pcp" data-fragment-index="3" src="pcp.svg" alt="Post's Correspondence Problem">
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>▶ undecidable · idea: perfect channel</li>
+						<li>▶ receiver sees only memory: loss (overwritten) · duplication (read twice)</li>
+						<li>▶ erase after read · alternating bit · deviation ⇒ reject</li>
+						<li>▶ PCP: guess indices · produce u, v · compare</li>
+						<li>▶ only local ops + remote writes</li>
+						<li>same trick as TSO games (II, III)</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section class="scaled">
+				<h2>Robustness</h2>
+				<div class="with-program">
+					<div class="program-side">
+						<div class="program-label">program</div>
+						<div class="code">
+							<div>y := <span class="bar">w</span></div>
+							<div><span class="bar">z</span> := x</div>
+							<div>x := 2</div>
+						</div>
+					</div>
+					<div class="traces">
+						<div class="trace-line fragment"><span
+								class="trace-label">RDMA</span><code>R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code></div>
+						<div class="fragment">
+							<!-- W(x, 2) and W(y, 1) swap places; x in tenths of a character -->
+							<div class="trace-line"><span class="trace-label"></span><svg class="trace-arrows"
+									viewBox="0 0 390 30" aria-hidden="true">
+									<line x1="115" y1="3" x2="355" y2="27" />
+									<line x1="355" y1="3" x2="115" y2="27" />
+								</svg></div>
+							<div class="trace-line"><span
+									class="trace-label">SC</span><code>R(w, 1) W(y, 1) R(x, 1) W(z, 1) W(x, 2)</code></div>
+						</div>
 					</div>
 				</div>
+				<div class="roles">
+					<div class="role fragment">
+						<h4>goal</h4>
+						prevent / detect<br><em>unexpected</em> behaviour
+					</div>
+					<div class="role fragment">
+						<h4>observable</h4>
+						values of reads and writes<br>write order per variable
+					</div>
+					<div class="role fragment">
+						<h4>difficulty</h4>
+						<em>infinitely many</em> executions<br>arbitrarily long violations
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>robust: RDMA behaviours ⊆ SC behaviours</li>
+						<li>▶ RDMA: put reads x = 2</li>
+						<li>▶ SC: put reads initial x = 1 ⇒ not robust</li>
+						<li>▶ prevent / detect unexpected behaviour</li>
+						<li>▶ observable: values · per-variable write order (trace)</li>
+						<li>▶ unbounded queues · ∞ executions · long violations → where to start?</li>
+					</ul>
+				</aside>
 			</section>
-			<section>
+
+			<section class="scaled">
+				<h2>Normal Form Construction</h2>
+				<div class="with-program top">
+					<div class="program-side">
+						<div class="program-label">program</div>
+						<div class="code">
+							<div>y := <span class="bar">w</span></div>
+							<div><span class="bar">z</span> := x</div>
+							<div>x := 2</div>
+						</div>
+					</div>
+					<div class="nf-grid">
+						<div class="nf-step">
+							<div class="fragment" data-fragment-index="0"><span class="step-no">1</span>minimal violation</div>
+							<code class="fragment" data-fragment-index="1">R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code>
+						</div>
+						<div class="nf-ob-head fragment" data-fragment-index="4">to prove, for <em>every</em> violation</div>
+						<div class="nf-step">
+							<div class="fragment" data-fragment-index="2"><span class="step-no">2</span>remove a maximal event</div>
+							<code class="fragment" data-fragment-index="3">R(w, 1) <span class="gone">W(x, 2)</span> R(x, 2) W(z, 2) W(y, 1)</code>
+						</div>
+						<div class="nf-obs">
+							<div class="nf-ob fragment" data-fragment-index="4">result is <em>RDMA-</em> and<br><span class="nowrap"><em>SC-consistent</em></span></div>
+						</div>
+						<div class="nf-step">
+							<div class="fragment" data-fragment-index="5"><span class="step-no">3</span>order the rest as in SC</div>
+							<code class="fragment" data-fragment-index="6">R(w, 1) W(y, 1) R(x, 1) W(z, 1)</code>
+						</div>
+						<div></div>
+						<div class="nf-step">
+							<div class="fragment" data-fragment-index="7"><span class="step-no">4</span>reinsert the maximal event</div>
+							<code class="fragment" data-fragment-index="8">R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)</code>
+						</div>
+						<div class="nf-obs">
+							<div class="nf-ob fragment" data-fragment-index="9">result is <em>RDMA-consistent</em></div>
+						</div>
+						<div></div>
+						<div class="nf-obs">
+							<div class="nf-ob fragment" data-fragment-index="10">same <em>rf</em> and <em>mo</em> as step 1<br><span class="arrow-row">⇒</span> still <em>violating</em></div>
+						</div>
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>key result: normal form · hard part: works for <em>every</em> minimal violation</li>
+						<li>▶×2 minimal violation</li>
+						<li>▶×2 remove maximal event: nothing depends on it
+							<ul>
+								<li>values may change: x reads initial 1, not 2</li>
+							</ul>
+						</li>
+						<li>▶ to prove: still RDMA-consistent (control flow unchanged) · SC-consistent (minimality)</li>
+						<li>▶×2 rest SC → SC order</li>
+						<li>▶×2 reinsert at original position (between before/after parts)</li>
+						<li>▶ to prove: RDMA-consistent again</li>
+						<li>▶ to prove: same rf, mo as original ⇒ same SC cycle ⇒ violating</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section class="scaled">
 				<h2>Normal Form Structure</h2>
-				<div>
-					<div class="center-v">
-						<code>
-							R(w, 1) <em>W(x, 2)</em> R(x, 2) W(z, 2) W(y, 1)
-						</code>
-						<img src="arrow.svg" style="margin: -1rem; padding-left: 25rem; height: 4.25rem;">
-						<code>
-							R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)
-						</code>
+				<div class="with-program">
+					<div class="program-side">
+						<div class="program-label">program</div>
+						<div class="code">
+							<div>y := <span class="bar">w</span></div>
+							<div><span class="bar">z</span> := x</div>
+							<div>x := 2</div>
+						</div>
 					</div>
-					<br>
-					<ul class="make-fragments">
-						<li>⟨SC-consistent events⟩ ⟨maximal event⟩ ⟨SC-consistent events⟩</li>
-						<li>structured violation witness</li>
-						<li>greatly reduces search complexity</li>
+					<div class="traces">
+						<div class="trace-line"><code>R(w, 1) <em>W(x, 2)</em> R(x, 2) W(z, 2) W(y, 1)</code></div>
+						<!-- W(y, 1) moves from position 4 to position 2; x in tenths of a character -->
+						<div class="trace-line"><svg class="trace-arrows" viewBox="0 0 390 30" aria-hidden="true">
+								<line x1="355" y1="3" x2="195" y2="27" />
+							</svg></div>
+						<div class="trace-line"><code>R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)</code></div>
+					</div>
+				</div>
+				<div class="halves fragment">
+					<div class="half left">
+						<div><em>SC-consistent</em></div>
+						<div class="small">events</div>
+					</div>
+					<div class="cut">
+						<div>maximal</div>
+						<div>event</div>
+					</div>
+					<div class="half right">
+						<div><em>SC-consistent</em></div>
+						<div class="small">events</div>
+					</div>
+				</div>
+				<div class="pivot-gains">
+					<div class="fragment">every non-robust program has such a violation</div>
+					<div class="fragment">greatly reduces the search space</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>▶ ⟨SC⟩ e ⟨SC⟩</li>
+						<li>▶ every non-robust program has one</li>
+						<li>▶ search only this shape</li>
+						<li>cf. attacks for TSO (Bouajjani, Derevenetc, Meyer)</li>
 					</ul>
-					<div class="code" style="position:absolute; right: 0; top: 30rem;">
-						<div>y := <span class="bar">w</span></div>
-						<div><span class="bar">z</span> := x</div>
-						<div>x := 2</div>
+				</aside>
+			</section>
+
+			<section class="scaled">
+				<h2>From Shape to Algorithm</h2>
+				<div class="halves">
+					<div class="half left">
+						<div><em>first part</em></div>
+						<div class="small">SC order</div>
+					</div>
+					<div class="cut">
+						<div>guessed</div>
+						<div>memory</div>
+					</div>
+					<div class="half right">
+						<div><em>second part</em></div>
+						<div class="small">SC order</div>
 					</div>
 				</div>
+				<ul style="margin-top: 20px;">
+					<li class="fragment">instrumented SC program builds both parts <em>in parallel</em></li>
+					<li class="fragment">hard part: keep RDMA ordering edges <em>forward</em> across the cut</li>
+					<li class="fragment">counters for unpolled operations <span class="arrow-row">→</span>
+						<em>VASS</em><span class="small muted"> (proof-of-concept: SPIN)</span></li>
+				</ul>
+				<aside class="notes">
+					<ul>
+						<li>cuttable</li>
+						<li>instrumented program under SC: each event → part 1 or 2</li>
+						<li>▶ in parallel: guess memory at cut, check at end</li>
+						<li>▶ ordering edges backwards across cut: per queue pair, case analysis</li>
+						<li>▶ polls → counters ⇒ VASS</li>
+						<li>proof of concept: Promela + SPIN, litmus tests</li>
+					</ul>
+				</aside>
 			</section>
-			<section>
+
+			<section class="scaled">
 				<h2>Complexity Bounds</h2>
-				<br>
-				<div class="fragment">
-					<b><em>Theorem:</em></b>
-					<br>
-					RDMA-robustness is <span style="font-variant: small-caps;">ExpSpace</span>-complete in the general case.
+				<div class="lead">robustness of RDMA programs</div>
+				<div class="roles">
+					<div class="role bound fragment">
+						<h4>general case</h4>
+						<div class="bound-cls"><span class="sc">ExpSpace</span>-complete</div>
+					</div>
+					<div class="role bound fragment">
+						<h4>without polls</h4>
+						<div class="bound-cls"><span class="sc">PSpace</span>-complete</div>
+					</div>
 				</div>
-				<br>
-				<br>
-				<div class="fragment">
-					<b><em>Theorem:</em></b>
-					<br>
-					RDMA-robustness for programs without poll operations<br>is <span style="font-variant: small-caps;">PSpace</span>-complete.
+				<div class="lead fragment" style="margin-top: 50px;">
+					reachability <em>undecidable</em> · robustness <em>decidable</em>
+					<div class="muted">even without polls</div>
 				</div>
+				<aside class="notes">
+					<ul>
+						<li>▶ ExpSpace: upper VASS (Rackoff) · lower: polls count → VASS</li>
+						<li>▶ PSpace without polls: finite state · lower: 1-safe Petri nets</li>
+						<li>▶ reachability undecidable vs robustness decidable, even without polls</li>
+					</ul>
+				</aside>
 			</section>
-			<section class="centered">
-				<h2>Open Directions</h2>
+
+			<!-- ============================== CONCLUSIONS ============================== -->
+
+			<section class="section-slide">
+				<div class="fill-center">
+					<div class="paper-num">CONCLUSIONS</div>
+					<h2>Back to the Thesis Statement</h2>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>back to the red thread</li>
+						<li>two papers in depth → now all four</li>
+						<li>next: where each result sits, which patterns repeat</li>
+						<li>Paper V: dashed, not part of the thesis</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="map">
+				<h2>Structure and Boundaries</h2>
+				<div class="map">
+					<div class="map-band">
+						<div class="map-col">
+							<h4>PSpace</h4>
+							<div class="mchip a"><b>I</b> parameterised TSO (+ counter)</div>
+							<div class="mchip a"><b>III</b> games, no fairness</div>
+							<div class="mchip a"><b>IV</b> robustness, no polls</div>
+							<div class="mchip a v"><b>V</b> robustness, prefix-closed models</div>
+						</div>
+						<div class="map-col">
+							<h4>ExpTime</h4>
+							<div class="mchip a"><b>I</b> … + stack</div>
+							<div class="mchip a"><b>II</b> games, groups I, II, IV</div>
+						</div>
+						<div class="map-col">
+							<h4>ExpSpace</h4>
+							<div class="mchip a c"><b>I</b> … + Petri net</div>
+							<div class="mchip a c"><b>IV</b> robustness</div>
+						</div>
+						<div class="map-col">
+							<h4>beyond</h4>
+							<div class="mchip a"><b>I</b> … + ordered multistack</div>
+							<div class="mchip a"><b>I</b> … + higher-order data</div>
+							<div class="mchip a"><b>I</b> … + WSTS: decidable</div>
+						</div>
+						<div class="map-col undec">
+							<h4>undecidable</h4>
+							<div class="mchip b"><b>II</b> games, group III</div>
+							<div class="mchip b"><b>III</b> games with fairness</div>
+							<div class="mchip b"><b>IV</b> reachability</div>
+							<div class="mchip v"><b>V</b> robustness, Relaxed</div>
+						</div>
+					</div>
+					<div class="map-caps">
+						<div class="fragment current-visible cap-a">
+							structure <span class="arrow-row">→</span> finite (or counter) systems
+							<div class="structs">clones (I) · flushing buffers (II) · one thread (III) · normal form
+								(IV) · bounded pathwidth (V)</div>
+						</div>
+						<div class="fragment current-visible cap-b">
+							buffers simulate a <em>perfect channel</em> <span class="arrow-row">→</span> undecidable
+							<div class="structs">the same alternating-bit trick, three times</div>
+						</div>
+						<div class="fragment current-visible cap-c">
+							counters <span class="arrow-row">→</span> <span
+								style="font-variant: small-caps;">ExpSpace</span>
+							<div class="structs">Petri nets (I) · polls as VASS counters (IV)</div>
+						</div>
+						<div class="fragment cap-d">
+							Weak-memory semantics exhibit <em>structural regularities</em><br>that can be exploited
+							<em>algorithmically</em>.
+						</div>
+					</div>
+				</div>
+				<aside class="notes">
+					<ul>
+						<li>PSpace → ExpTime → ExpSpace → undecidable · dashed: V</li>
+						<li>▶ structure → finite / counter system: clones · flushing · one thread · normal form ·
+							pathwidth</li>
+						<li>▶ perfect channel + alternating bit ×3
+							<ul>
+								<li>II group III · III fairness · IV reachability</li>
+								<li>V: not prefix-closed</li>
+							</ul>
+						</li>
+						<li>▶ ExpSpace ×2 via counters: Petri nets (I) · polls (IV)</li>
+						<li>▶ thesis statement</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section class="centered scaled">
+				<h2>Outlook</h2>
+				<ul class="outlook">
+					<li class="fragment">parameterised RDMA <span class="small muted">(I + IV)</span></li>
+					<li class="fragment">leaders <span class="small muted">(open even for finite-state TSO)</span></li>
+					<li class="fragment">unified treatment of memory models <span class="small muted">(V: a first
+							step)</span></li>
+					<li class="fragment">fence synthesis via games <span class="small muted">(II, III)</span></li>
+					<li class="fragment">practical tools</li>
+				</ul>
+				<aside class="notes">
+					<ul>
+						<li>▶ param. RDMA: two sources of unboundedness</li>
+						<li>▶ leaders: open even for finite-state TSO</li>
+						<li>▶ one proof for many models: V does robustness</li>
+						<li>▶ fence synthesis: games with fence costs</li>
+						<li>▶ tools beyond proofs of concept</li>
+						<li>thank you</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section class="title" id="closing">
+				<script>
+					// copy the title page, without its speaker notes
+					document.write([...document.querySelector("section.title").children]
+						.filter(e => e.tagName !== "ASIDE").map(e => e.outerHTML).join(""));
+				</script>
+				<aside class="notes">
+					<ul>
+						<li>thank you · over to Roland</li>
+					</ul>
+				</aside>
+			</section>
+
+			<!-- ============================== BACKUP ============================== -->
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Pivot Abstraction, Precisely</h2>
 				<ul>
-					<br>
-					<li class="fragment">Verification under other local memory models</li>
-					<br>
-					<li class="fragment">Verification of parameterised RDMA programs</li>
-					<!-- <li>Synthesis under weak memory</li>
-					<li>Quantitative aspects (cost, performance)</li>
-					<li>Beyond RDMA: emerging hardware models</li> -->
+					<li>guess the <em>first-update sequence</em> ω, e.g. ⟨y = 1⟩ ⟨x = 1⟩ ⟨x = 0⟩</li>
+					<li>provider k (round k): fresh thread that produces the k-th message of ω
+						<ul>
+							<li>reads initial values, own writes, and messages of rank&nbsp;&lt;&nbsp;k</li>
+						</ul>
+					</li>
+					<li>view ⟨q, d, Lw, ω, φ<sub>E</sub>, φ<sub>L</sub>, φ<sub>P</sub>⟩
+						<ul>
+							<li>Lw: last own write per variable</li>
+							<li>φ<sub>P</sub>: current rank · φ<sub>E</sub>: highest observed rank</li>
+							<li>φ<sub>L</sub>(x): highest own rank up to the last write on x (FIFO)</li>
+						</ul>
+					</li>
+					<li>example
+						<ul>
+							<li>P1 writes y = 1</li>
+							<li>P2 reads y = 0 (initial), writes y = 1, x = 1</li>
+							<li>P3 reads y = 1, x = 1, writes x = 0</li>
+							<li>final thread: as P3, flushes own buffer (φ<sub>E</sub> := φ<sub>L</sub>(x) = 3), reads x
+								= 1 (rank 2) → assertion fails</li>
+						</ul>
+					</li>
 				</ul>
 			</section>
-			<section class="title">
-				<script>
-					// copy title page
-					document.write(document.querySelector("section.title")?.innerHTML);
-				</script>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Register Machine → Parameterised TSO</h2>
+				<ul>
+					<li>registers = shared variables, initial value ⊥ outside the register domain</li>
+					<li>every thread chooses a role: simulator, scheduler or verifier (each unboundedly often)</li>
+					<li>simulator: reads registers from its <em>own</em> buffer; writes must never reach memory</li>
+					<li>scheduler: switches the phase flag from simulation to verification</li>
+					<li>verifier: checks every register variable is still ⊥, then signals success</li>
+					<li>simulator enters its final state only if it reached the target <em>before</em> verification, and
+						verification succeeded</li>
+				</ul>
 			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Why No Compare-and-Swap?</h2>
+				<ul>
+					<li>atomic read-modify-write can single out threads, e.g. <code>CAS(lock, 0, 1)</code> succeeds once
+					</li>
+					<li>two distinguished threads simulate ordinary (non-parameterised) TSO</li>
+					<li>TSO reachability is non-primitive recursive (Atig, Bouajjani, Burckhardt, Musuvathi, POPL 2010)
+					</li>
+					<li>so the PSpace result needs the CAS-free instruction set</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>TSO Games (Papers II, III)</h2>
+				<table>
+					<tr>
+						<th></th>
+						<th colspan="4">player A updates</th>
+					</tr>
+					<tr>
+						<th>player B</th>
+						<th>always</th>
+						<th>before</th>
+						<th>after</th>
+						<th>never</th>
+					</tr>
+					<tr>
+						<th>always</th>
+						<td>I</td>
+						<td>I</td>
+						<td>I</td>
+						<td>III</td>
+					</tr>
+					<tr>
+						<th>before</th>
+						<td>I</td>
+						<td>II</td>
+						<td>I</td>
+						<td>III</td>
+					</tr>
+					<tr>
+						<th>after</th>
+						<td>I</td>
+						<td>I</td>
+						<td>III</td>
+						<td>III</td>
+					</tr>
+					<tr>
+						<th>never</th>
+						<td>III</td>
+						<td>III</td>
+						<td>III</td>
+						<td>IV</td>
+					</tr>
+				</table>
+				<ul>
+					<li>Paper II: groups I, II, IV <span style="font-variant: small-caps;">ExpTime</span>-complete
+						(buffers can be flushed / views); group III undecidable (perfect channel)</li>
+					<li>Paper III: separate control, no fairness: <span
+							style="font-variant: small-caps;">PSpace</span>-complete (one thread, no updates); update
+						fairness (reachability) and process fairness (safety): undecidable</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Erratum: Paper II, Lemma 8.1</h2>
+				<ul>
+					<li>group IV view: control state, value each thread reads, buffer-empty bit</li>
+					<li>not a bisimulation: buffers ⟨x = 0⟩ vs ⟨y = 0⟩ give the same view, but after another thread's
+						<code>CAS(x, 0, 1)</code> the views differ</li>
+					<li>fix: view = ⟨control, memory, latest pending write per thread and variable⟩</li>
+					<li>still exponentially many views: <span
+							style="font-variant: small-caps;">ExpTime</span>-completeness unaffected</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Normal Form: Stated vs. Proved</h2>
+				<ul>
+					<li>Paper IV states: partition E = E<sub>1</sub> ∪ E<sub>2</sub> with sc|<sub>E<sub>1</sub></sub>,
+						sc|<sub>E<sub>2</sub></sub> acyclic and ob only from E<sub>1</sub> to E<sub>2</sub></li>
+					<li>the proof establishes the stronger: (sc ∪ ob)|<sub>E<sub>i</sub></sub> acyclic</li>
+					<li>the algorithm uses the stronger property; the thesis states it explicitly</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Instrumentation Details</h2>
+				<ul>
+					<li>three copies of memory: first part, second part, guessed state at the cut</li>
+					<li>per queue pair: which event types are already in the second part (oppo edges)</li>
+					<li>case analysis for [Inst];ib edges</li>
+					<li>two counters per queue pair for unpolled NIC writes (pf)</li>
+					<li>SC cycle: each thread marks entry and exit event; a cycle visits each thread at most once</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Lower Bounds (Paper IV)</h2>
+				<ul>
+					<li><span style="font-variant: small-caps;">ExpSpace</span>: VASS control-state reachability
+						(Lipton, Rackoff)
+						<ul>
+							<li>leader node tracks the control state</li>
+							<li>increment = remote write to node n<sub>c</sub>, decrement = poll towards n<sub>c</sub>
+							</li>
+							<li>this program is robust; append a non-robust gadget at the accepting state</li>
+						</ul>
+					</li>
+					<li><span style="font-variant: small-caps;">PSpace</span> (no polls): 1-safe Petri net reachability,
+						one Boolean variable per place</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Implementation</h2>
+				<ul>
+					<li>RDMA program → instrumented Promela program → SPIN</li>
+					<li>SPIN has no unbounded counters: small acyclic litmus tests (counters bounded)</li>
+					<li>sequential and concurrent RDMA litmus tests from the literature: expected verdicts</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Fence Synthesis: Other Approaches</h2>
+				<ul>
+					<li>general fence framework: Alglave, Maranget, Sarkar, Sewell (CAV 2010)</li>
+					<li>counterexample-guided fence insertion for TSO: Abdulla, Atig, Chen, Leonardsson, Rezine (TACAS
+						2012); integer programs (2012)</li>
+					<li>robustness via <em>attacks</em>, enforce by fences: Bouajjani, Derevenetc, Meyer (ESOP 2013)
+					</li>
+					<li>scalable over-approximation: Alglave, Kroening, Nimal, Poetzl (CAV 2014)</li>
+					<li>persistence, efficiency vs. optimality: Abdulla, Atig, Ngo (ESOP 2015)</li>
+					<li>games: fence placement as strategy, costs as quantitative objective (future work)</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Notions of Robustness</h2>
+				<ul>
+					<li><em>trace</em> robustness: every weak trace (po, rf, mo) is SC-consistent <span
+							class="small muted">(this thesis)</span></li>
+					<li><em>rf</em>-robustness: every weak reads-from relation realisable under SC <span
+							class="small muted">(Conrado, Pavlogiannis, CONCUR 2026)</span></li>
+					<li><em>state</em> robustness: no new reachable control states <span class="small muted">(as hard as
+							reachability)</span></li>
+					<li>trace ⇒ rf ⇒ state</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Personal Contributions</h2>
+				<ul>
+					<li><b>I</b>: register machines and their equivalence to parameterised TSO; manuscript preparation
+					</li>
+					<li><b>II</b>: main author; the 16 variants and four groups, complexity of decidable games,
+						alternating bit protocol (leading role); LMCS: SC games, full revision</li>
+					<li><b>III</b>: sole author</li>
+					<li><b>IV</b>: main author; normal form and its proof, robustness algorithm, Promela/SPIN
+						implementation</li>
+				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Paper V: A Unifying Metatheorem</h2>
+				<div class="cite">Conrado, Spengler, Atig, Pavlogiannis · under review (PLDI 2027)</div>
+				<ul>
+					<li>robustness against any <em>prefix-closed, KAT-definable</em> memory model is in <span
+							style="font-variant: small-caps;">PSpace</span></li>
+					<li>recovers TSO, PSO, RA, … ; new: full RC11, OCaml, LRA, PSI</li>
+					<li>key structure: SC-consistent executions have <em>bounded pathwidth</em> → automata over path
+						decompositions</li>
+					<li>robustness against Relaxed (not prefix-closed): undecidable</li>
+					<li>formalised in Lean; tool RoboKAT, nine memory models</li>
+				</ul>
+			</section>
+
 		</div>
 	</div>
 
