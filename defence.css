@@ -598,3 +598,15 @@ ul.compact li { margin-top: 1rem; }
 .file:not(#file0) { left: var(--x); top: var(--y); }
 
 .nowrap { white-space: nowrap; }
+
+/* bookkeeping slide: the ADT next to the registers */
+.reg-adt { flex-direction: row; gap: 10px; border-color: var(--t1); }
+.reg-adt .adt-stack { gap: 2px; }
+.reg-adt .adt-stack span { width: 30px; height: 7px; }
+
+/* marks statements corrected in the errata */
+.err-mark { color: var(--uu-se-red); margin-left: 2px; }
+
+/* queue pair figure (thesis, Fig. 3.9) */
+.reveal section img.qp-fig { display: block; width: 1020px; margin: 40px auto 0; }
+.qp-cite { text-align: center; font-size: 18px; color: var(--muted); margin-top: 8px; }

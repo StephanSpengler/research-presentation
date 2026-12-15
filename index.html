@@ -146,7 +146,7 @@
 								<div class="num">V</div>
 								<img src="papers/paper-5.png" alt="Paper V">
 								<div class="topic">robustness<br><span class="review">under review</span></div>
-								<div class="structure fragment" data-fragment-index="0">SC executions have bounded
+								<div class="structure fragment" data-fragment-index="0">executions have bounded
 									pathwidth</div>
 							</figure>
 						</div>
@@ -258,9 +258,11 @@
 						<li>▶×2 both → memory</li>
 						<li>▶×3 T2: elif · reads x = 1 · x = 0</li>
 						<li>▶ x = 0 → memory · T2 needs x = 1 again</li>
-						<li>▶ T3 early: overwritten too ✗</li>
-						<li>▶ T3 when needed?</li>
-						<li>▶ reads y = 1: wrong branch ✗</li>
+						<li>top to bottom = start order</li>
+						<li>▶ new T3 now? ▶ reads y = 1: wrong branch ✗</li>
+						<li>▶ earlier, before T2? ▶ wrong branch again · if-branch: T2 overwrites ✗</li>
+						<li>▶ first? ▶ T3 fine, now T1 wrong · T2 overwrites anyway ✗</li>
+						<li>▶ ⇒ alongside T1 (→ clone) · pause until T2 needs it</li>
 						<li>exact interleaving · N unbounded: how to reason?</li>
 					</ul>
 				</aside>
@@ -331,7 +333,8 @@
 						class="clone">from a clone</code></div>
 				<div class="pivot-gains">
 					<div class="fragment" data-fragment-index="4">messages stay available · initial values can be
-						<em>lost</em></div>
+						<em>lost</em>
+					</div>
 					<div class="fragment" data-fragment-index="5">unbounded threads and buffers <span
 							class="arrow-row">→</span> <em>finite</em> bookkeeping</div>
 				</div>
@@ -362,7 +365,8 @@
 				<h2>Adding Data Types</h2>
 				<div class="cite"><span class="tag">our contribution</span></div>
 				<div class="rm-difficulty fragment" data-fragment-index="0">pivot bookkeeping: finite, but
-					<em>exponentially large</em></div>
+					<em>exponentially large</em>
+				</div>
 				<div class="rm-row">
 					<div class="rm-box">
 						<h4>parameterised TSO</h4>
@@ -371,7 +375,7 @@
 					</div>
 					<div class="rm-arrows fragment" data-fragment-index="1">
 						<div class="big">⇄</div>
-						<div>polynomial time</div>
+						<div>polynomial time<span class="err-mark">*</span></div>
 						<div>both directions</div>
 					</div>
 					<div class="rm-box fragment" data-fragment-index="1">
@@ -464,14 +468,18 @@
 					<span class="reg name-only"><span class="rn">φ<sub>L</sub>(y)</span></span>
 					<span class="reg name-only"><span class="rn">Lw(x)</span></span>
 					<span class="reg name-only"><span class="rn">Lw(y)</span></span>
+					<span class="reg-gap"></span>
+					<span class="reg name-only reg-adt"><span class="rn">ADT</span><span
+							class="adt-stack"><span></span><span></span><span></span></span></span>
 				</div>
-				<div class="enc-cap fragment" data-fragment-index="1">pointers · last own writes · local state <span
-						class="arrow-row">→</span> control state</div>
+				<div class="enc-cap fragment" data-fragment-index="1">pointers · last own writes · <em>one</em> ADT
+					instance<span class="err-mark">*</span></div>
 				<div class="enc-rule fragment" data-fragment-index="2">
 					<div>read <code>x = 1</code> from a clone <span class="arrow-row">⇒</span> φ<sub>E</sub> ≥ rk⟨x = 1⟩
 						= 2</div>
 					<div>read initial <code>y = 0</code> needs rk(y) &gt; φ<sub>E</sub> <span class="arrow-row">⇒</span>
-						<em>blocked</em></div>
+						<em>blocked</em>
+					</div>
 				</div>
 				<div class="enc-sum fragment" data-fragment-index="3">registers linear in #messages, small values <span
 						class="arrow-row">→</span> <em>polynomial size</em></div>
@@ -488,7 +496,11 @@
 						<li>▶ pointers φ<sub>P</sub>, φ<sub>E</sub>, φ<sub>L</sub>(x), last writes Lw(x): one register
 							each
 							<ul>
-								<li>local state → control · data type → the one instance</li>
+								<li>φ<sub>L</sub>: abstracts the buffer for <em>update</em> operations</li>
+								<li>Lw: abstracts the buffer for <em>read-own-write</em> operations</li>
+								<li>local state → control state</li>
+								<li>ADT value → the one ADT instance · ADT operations run on it directly</li>
+								<li>* erratum: no ADT reset between providers → backup slide</li>
 							</ul>
 						</li>
 						<li>▶ pivot rules = register tests
@@ -498,7 +510,7 @@
 							</ul>
 						</li>
 						<li>▶ #registers linear in #messages · domain 0 … #messages + 1 ⇒ poly size</li>
-						<li>next round: reset pointers, φ<sub>P</sub>++</li>
+						<li>next provider: reset local state, Lw, pointers, ADT · φ<sub>P</sub>++</li>
 					</ul>
 				</aside>
 			</section>
@@ -513,7 +525,8 @@
 						<div class="tcard fragment" data-fragment-index="0" style="left: 25px; top: 25px;"></div>
 						<div class="tcard" style="left: 50px; top: 50px;">
 							<div>runs the <em>register machine</em></div>
-							<div class="mini-buffer fragment" data-fragment-index="1"><span>⟨r₁ = 3⟩</span><span>⟨r₂ = 1⟩</span></div>
+							<div class="mini-buffer fragment" data-fragment-index="1"><span>⟨r₁ = 3⟩</span><span>⟨r₂ =
+									1⟩</span></div>
 						</div>
 						<div class="times-n fragment" data-fragment-index="0">× N</div>
 					</div>
@@ -522,26 +535,37 @@
 						<div class="oval" style="top: 80cqh"></div>
 						<div class="straight center">
 							<div class="od-states">
-								<div class="fragment fade-out" data-fragment-index="0"><code>r₁ = 3</code><code>r₂ = 1</code></div>
-								<div class="fragment current-visible" data-fragment-index="0"><code class="bad">r₁ = 7</code><code>r₂ = 1</code></div>
-								<div class="fragment" data-fragment-index="1"><code>r₁ = ⊥</code><code>r₂ = ⊥</code></div>
+								<div class="fragment fade-out" data-fragment-index="0">
+									<code>r₁ = 3</code><code>r₂ = 1</code>
+								</div>
+								<div class="fragment current-visible" data-fragment-index="0"><code
+										class="bad">r₁ = 7</code><code>r₂ = 1</code></div>
+								<div class="fragment" data-fragment-index="1"><code>r₁ = ⊥</code><code>r₂ = ⊥</code>
+								</div>
 							</div>
 						</div>
 						<div class="oval center" style="top: 0cqh">Memory</div>
 					</div>
 				</div>
 				<div class="od-caption">
-					<div class="fragment fade-out" data-fragment-index="0">register machine = <em>one-thread</em> program: easy?</div>
-					<div class="fragment current-visible" data-fragment-index="0">every thread runs the same code <span class="arrow-row">→</span> threads <em>interfere</em></div>
-					<div class="fragment" data-fragment-index="1">TSO: register writes stay in the <em>own buffer</em></div>
+					<div class="fragment fade-out" data-fragment-index="0">register machine = <em>one-thread</em>
+						program: easy?</div>
+					<div class="fragment current-visible" data-fragment-index="0">every thread runs the same code <span
+							class="arrow-row">→</span> threads <em>interfere</em></div>
+					<div class="fragment" data-fragment-index="1">TSO: register writes stay in the <em>own buffer</em>
+					</div>
 				</div>
 				<div class="od-roles fragment" data-fragment-index="2">
 					<span class="od-role"><em>simulator</em> runs the machine</span>
 					<span class="od-role"><em>scheduler</em> ends the simulation</span>
 					<span class="od-role"><em>verifier</em> memory still ⊥?</span>
 				</div>
-				<div class="od-leak fragment" data-fragment-index="2">a register write that reaches memory is <em>detected</em></div>
-				<div class="od-sc fragment" data-fragment-index="3">under SC: no buffers <span class="arrow-row">→</span> every write visible at once <span class="arrow-row">→</span> <em>does not work</em></div>
+				<div class="od-leak fragment" data-fragment-index="2">a register write that reaches memory is
+					<em>detected</em>
+				</div>
+				<div class="od-sc fragment" data-fragment-index="3">under SC: no buffers <span
+						class="arrow-row">→</span> every write visible at once <span class="arrow-row">→</span> <em>does
+						not work</em></div>
 				<aside class="notes">
 					<ul>
 						<li>cuttable · my part</li>
@@ -681,8 +705,33 @@
 					<ul>
 						<li>▶ NIC writes directly into remote memory</li>
 						<li>no CPU, no OS</li>
-						<li>data centres, HPC</li>
+						<li>data centres, HPC, Uppsala (ask Kostis)</li>
 						<li>queue pairs → own weak memory model</li>
+						<li>queue pairs are directed, nonsymmetric</li>
+						<li>queues unbounded · no arrival notice</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section>
+				<h2>Queue Pairs</h2>
+				<img class="qp-fig" src="queue-pair.svg" alt="Schematic of an RDMA queue pair">
+				<div class="qp-cite">thesis, Figure 3.9</div>
+				<aside class="notes">
+					<ul>
+						<li>no details of the buffering · only need:
+							<ul>
+								<li>buffering between CPU issuing a put and NIC fetching the value from memory</li>
+								<li>network delay in both directions</li>
+							</ul>
+						</li>
+						<li>one queue pair per thread and remote node</li>
+						<li>system of FIFO buffers · local NIC ↔ network ↔ remote NIC</li>
+						<li>put / get: arguments fetched only when the NIC processes them</li>
+						<li>CPU and NIC asynchronous · network delay</li>
+						<li>write-back buffers: completion acknowledged before the write reaches memory</li>
+						<li>poll: waits for one operation · rfence: NIC waits for all towards the node</li>
+						<li>next: the three buffers of the example</li>
 					</ul>
 				</aside>
 			</section>
@@ -733,7 +782,8 @@
 				<div id="event-sequence"></div>
 				<aside class="notes">
 					<ul>
-						<li>two nodes · overline = remote · initially x = 1 (as in the thesis)</li>
+						<li>overline = remote · dashed = network</li>
+						<li>show only buffers relevant to the example</li>
 						<li>▶ get issued (y := w̄)</li>
 						<li>▶ request → remote</li>
 						<li>▶ reads w = 1 · answer queued</li>
@@ -742,7 +792,6 @@
 						<li>▶ put reads x = 2</li>
 						<li>▶ z = 2 written remotely</li>
 						<li>▶ y = 1 written locally</li>
-						<li>queues unbounded · no arrival notice</li>
 					</ul>
 				</aside>
 			</section>
@@ -766,7 +815,8 @@
 								class="small muted">(Post's Correspondence Problem)</span></li>
 						<li class="fragment" data-fragment-index="4">no fences, polls, or remote reads needed</li>
 					</ul>
-					<img class="fragment reach-pcp" data-fragment-index="3" src="pcp.svg" alt="Post's Correspondence Problem">
+					<img class="fragment reach-pcp" data-fragment-index="3" src="pcp.svg"
+						alt="Post's Correspondence Problem">
 				</div>
 				<aside class="notes">
 					<ul>
@@ -793,7 +843,8 @@
 					</div>
 					<div class="traces">
 						<div class="trace-line fragment"><span
-								class="trace-label">RDMA</span><code>R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code></div>
+								class="trace-label">RDMA</span><code>R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code>
+						</div>
 						<div class="fragment">
 							<!-- W(x, 2) and W(y, 1) swap places; x in tenths of a character -->
 							<div class="trace-line"><span class="trace-label"></span><svg class="trace-arrows"
@@ -802,7 +853,8 @@
 									<line x1="355" y1="3" x2="115" y2="27" />
 								</svg></div>
 							<div class="trace-line"><span
-									class="trace-label">SC</span><code>R(w, 1) W(y, 1) R(x, 1) W(z, 1) W(x, 2)</code></div>
+									class="trace-label">SC</span><code>R(w, 1) W(y, 1) R(x, 1) W(z, 1) W(x, 2)</code>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -845,32 +897,42 @@
 					</div>
 					<div class="nf-grid">
 						<div class="nf-step">
-							<div class="fragment" data-fragment-index="0"><span class="step-no">1</span>minimal violation</div>
-							<code class="fragment" data-fragment-index="1">R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code>
+							<div class="fragment" data-fragment-index="0"><span class="step-no">1</span>minimal
+								violation</div>
+							<code class="fragment"
+								data-fragment-index="1">R(w, 1) W(x, 2) R(x, 2) W(z, 2) W(y, 1)</code>
 						</div>
-						<div class="nf-ob-head fragment" data-fragment-index="4">to prove, for <em>every</em> violation</div>
+						<div class="nf-ob-head fragment" data-fragment-index="4">to prove, for <em>every</em> violation
+						</div>
 						<div class="nf-step">
-							<div class="fragment" data-fragment-index="2"><span class="step-no">2</span>remove a maximal event</div>
-							<code class="fragment" data-fragment-index="3">R(w, 1) <span class="gone">W(x, 2)</span> R(x, 2) W(z, 2) W(y, 1)</code>
+							<div class="fragment" data-fragment-index="2"><span class="step-no">2</span>remove a maximal
+								event</div>
+							<code class="fragment"
+								data-fragment-index="3">R(w, 1) <span class="gone">W(x, 2)</span> R(x, 1) W(z, 1) W(y, 1)</code>
 						</div>
 						<div class="nf-obs">
-							<div class="nf-ob fragment" data-fragment-index="4">result is <em>RDMA-</em> and<br><span class="nowrap"><em>SC-consistent</em></span></div>
+							<div class="nf-ob fragment" data-fragment-index="4">result is <em>RDMA-</em> and<br><span
+									class="nowrap"><em>SC-consistent</em></span></div>
 						</div>
 						<div class="nf-step">
-							<div class="fragment" data-fragment-index="5"><span class="step-no">3</span>order the rest as in SC</div>
+							<div class="fragment" data-fragment-index="5"><span class="step-no">3</span>order the rest
+								as in SC</div>
 							<code class="fragment" data-fragment-index="6">R(w, 1) W(y, 1) R(x, 1) W(z, 1)</code>
 						</div>
 						<div></div>
 						<div class="nf-step">
-							<div class="fragment" data-fragment-index="7"><span class="step-no">4</span>reinsert the maximal event</div>
-							<code class="fragment" data-fragment-index="8">R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)</code>
+							<div class="fragment" data-fragment-index="7"><span class="step-no">4</span>reinsert the
+								maximal event</div>
+							<code class="fragment"
+								data-fragment-index="8">R(w, 1) <em>W(x, 2)</em> W(y, 1) R(x, 2) W(z, 2)</code>
 						</div>
 						<div class="nf-obs">
 							<div class="nf-ob fragment" data-fragment-index="9">result is <em>RDMA-consistent</em></div>
 						</div>
 						<div></div>
 						<div class="nf-obs">
-							<div class="nf-ob fragment" data-fragment-index="10">same <em>rf</em> and <em>mo</em> as step 1<br><span class="arrow-row">⇒</span> still <em>violating</em></div>
+							<div class="nf-ob fragment" data-fragment-index="10">same <em>rf</em> and <em>mo</em> as
+								step 1<br><span class="arrow-row">⇒</span> still <em>violating</em></div>
 						</div>
 					</div>
 				</div>
@@ -960,7 +1022,8 @@
 					<li class="fragment">instrumented SC program builds both parts <em>in parallel</em></li>
 					<li class="fragment">hard part: keep RDMA ordering edges <em>forward</em> across the cut</li>
 					<li class="fragment">counters for unpolled operations <span class="arrow-row">→</span>
-						<em>VASS</em><span class="small muted"> (proof-of-concept: SPIN)</span></li>
+						<em>VASS</em><span class="small muted"> (proof-of-concept: SPIN)</span>
+					</li>
 				</ul>
 				<aside class="notes">
 					<ul>
@@ -1094,7 +1157,8 @@
 				<h2>Outlook</h2>
 				<ul class="outlook">
 					<li class="fragment">parameterised RDMA <span class="small muted">(I + IV)</span></li>
-					<li class="fragment">leaders <span class="small muted">(open even for finite-state TSO)</span></li>
+					<li class="fragment">parameterised verification with leaders <span class="small muted">(open even
+							for finite-state TSO)</span></li>
 					<li class="fragment">unified treatment of memory models <span class="small muted">(V: a first
 							step)</span></li>
 					<li class="fragment">fence synthesis via games <span class="small muted">(II, III)</span></li>
@@ -1237,11 +1301,47 @@
 				<ul>
 					<li>group IV view: control state, value each thread reads, buffer-empty bit</li>
 					<li>not a bisimulation: buffers ⟨x = 0⟩ vs ⟨y = 0⟩ give the same view, but after another thread's
-						<code>CAS(x, 0, 1)</code> the views differ</li>
+						<code>CAS(x, 0, 1)</code> the views differ
+					</li>
 					<li>fix: view = ⟨control, memory, latest pending write per thread and variable⟩</li>
 					<li>still exponentially many views: <span
 							style="font-variant: small-caps;">ExpTime</span>-completeness unaffected</li>
 				</ul>
+			</section>
+
+			<section class="backup" data-visibility="uncounted">
+				<h2>Erratum: Paper I, Theorem 1</h2>
+				<ul>
+					<li>next provider = fresh thread: local state, pointers <em>and ADT</em> start from scratch</li>
+					<li>register machine: <em>one</em> ADT instance, only the ADT's own operations: no reset in general
+					</li>
+					<li>counter: thread does <code>inc; x = 1</code> or <code>dec; target</code>
+						<ul>
+							<li>real system: every counter starts at 0, <code>dec</code> blocks: target unreachable</li>
+							<li>machine: provider 1 increments, provider 2 inherits 1: target reached</li>
+						</ul>
+					</li>
+					<li>fix: given ω, providers are <em>independent</em> → check each one separately, with a fresh ADT
+					</li>
+					<li>Theorem 1: polynomial-time → <em>polynomial-space Turing</em> reduction<br><span
+							class="small muted">still polynomial-time for counters and stacks: reset gadget</span></li>
+					<li>unaffected: Theorem 2, all lower and upper bounds (all ≥ <span
+							style="font-variant: small-caps;">PSpace</span>)</li>
+				</ul>
+				<aside class="notes">
+					<ul>
+						<li>found while preparing · errata sheet</li>
+						<li>write of rank φ<sub>P</sub> ⇒ v<sub>init</sub>(ω, φ<sub>P</sub> + 1): only ω and
+							φ<sub>P</sub> carry over</li>
+						<li>∃ω ∃K: providers k &lt; K each write rank-k message · provider K reaches target</li>
+						<li>each check: R(A)-Reach, polynomial size · enumerate ω in polynomial space</li>
+						<li>R(A)-Reach PSpace-hard for every A ⇒ no class changes</li>
+						<li>weak counter: via counter (Theorem 3) · counter: dec until isZero · stack: pop until isEmpty
+						</li>
+						<li>Petri net: per-provider coverability queries</li>
+						<li>thesis ch. 5, pp. 51, 53–55: same gap</li>
+					</ul>
+				</aside>
 			</section>
 
 			<section class="backup" data-visibility="uncounted">

@@ -160,13 +160,29 @@ function pvRender(section, frames) {
         const prev = last >= 0 ? frames[last] : null;
         const forward = last >= 0 && k === last + 1;
 
+        // lane order, top to bottom = order in which the threads start; lanes slide to their new place
+        const order = s.order || s.threads.map(t => t.id);
+        const laneEls = [...section.querySelectorAll(".pv-lane")];
+        const tops = laneEls.map(l => l.offsetTop);
+        order.forEach((id, i) => (section.querySelector(`.pv-lane[data-id="${id}"]`).style.order = i));
+        if (last >= 0) {
+            laneEls.forEach((l, i) => {
+                const dy = tops[i] - l.offsetTop;
+                if (Math.abs(dy) > 1) {
+                    l.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }],
+                        { duration: 600, easing: "ease-in-out" });
+                }
+            });
+        }
+        const threads = [...s.threads].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
         // code: thread tokens in the gutter
         const lines = section.querySelectorAll(".pv-line");
         lines.forEach(l => {
             l.querySelector(".pv-gutter").innerHTML = "";
             l.classList.remove("error");
         });
-        s.threads.forEach(t => {
+        threads.forEach(t => {
             if (t.hidden || t.line < 1 || t.line >= PIVOT_PROGRAM.length) return;
             const tok = document.createElement("span");
             tok.className = "pv-token" + (t.clone ? " clone" : "");
@@ -246,18 +262,38 @@ function pvRender(section, frames) {
                 pvPropagate(w, "T2");
                 w.note = "T2 needs to read <code>x = 1</code> again, but it has been overwritten";
             },
+            // lanes top to bottom = start order
             (w, t) => {
-                Object.assign(t("T3"), { hidden: false, sub: "started early", line: 7, status: "fail" });
-                w.note = "a second thread started early: its <code>x = 1</code> is overwritten as well";
-            },
-            (w, t) => {
-                Object.assign(t("T3"), { sub: "started late", line: 1, status: null });
-                w.note = "a second thread started when needed?";
+                t("T3").hidden = false;
+                w.note = "start a new thread T3 <em>now</em>, to write <code>x = 1</code>?";
             },
             (w, t) => {
                 pvExec(w, "T3");
                 t("T3").status = "fail";
                 w.note = "it reads <code>y = 1</code>: wrong branch";
+            },
+            (w, t) => {
+                Object.assign(t("T3"), { line: 1, status: null });
+                w.order = ["T1", "T3", "T2"];
+                w.note = "start T3 <em>earlier</em>, before T2?";
+            },
+            (w, t) => {
+                Object.assign(t("T3"), { line: 4, status: "fail", info: "reads y = 1" });
+                w.note = "still the wrong branch · T2 would overwrite its <code>x = 1</code> anyway";
+            },
+            (w, t) => {
+                Object.assign(t("T3"), { line: 1, status: null });
+                w.order = ["T3", "T1", "T2"];
+                w.note = "start T3 <em>first</em>?";
+            },
+            (w, t) => {
+                Object.assign(t("T3"), { line: 7, status: null, info: "reads y = 0" });
+                Object.assign(t("T1"), { line: 4, status: "fail", info: "reads y = 1" });
+                w.note = "now T1 takes the wrong branch · T2 still overwrites <code>x = 1</code>";
+            },
+            (w, t) => {
+                w.note = "T3 must run <em>alongside T1</em> and <em>wait</em> until T2 needs <code>x = 1</code>";
+                w.noteBig = true;
             },
         ]);
         pvBuild(section, init.threads);
@@ -275,8 +311,8 @@ function pvRender(section, frames) {
             mem: { x: 0, y: 0 },
             threads: [
                 { id: "T1", label: "T1", color: "var(--t1)", line: 1, buf: [] },
-                { id: "T2", label: "T2", color: "var(--t2)", line: 1, buf: [] },
                 { id: "C", label: "T1′", sub: "clone", color: "var(--t1)", clone: true, line: 1, buf: [] },
+                { id: "T2", label: "T2", color: "var(--t2)", line: 1, buf: [] },
             ],
             note: "",
         };

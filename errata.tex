@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+
+\newcommand{\cl}[1]{\textsc{#1}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+{\Large\bfseries Errata}
+
+\smallskip
+\emph{Algorithmic Verification of Concurrent Systems: Decidability and Complexity under Weak Memory Semantics}\\
+Stephan Spengler, Uppsala University, December 2026
+
+\bigskip
+{\large\bfseries Paper~I, Theorem~1, and Chapter~5: reduction from parameterised TSO to register machines}
+
+\textbf{Affected statements.}
+Paper~I, Section~6.1 and Theorem~1;
+Chapter~5, p.~51 (``polynomial-time reductions in both directions''),
+p.~53 (the ADT value is reinitialised for the next provider),
+p.~54 (``a pair of polynomial-time reductions''), and
+p.~55 (the ADT value is reset on moving to the next provider; ADT operations act on the single retained ADT instance).
+
+\textbf{Error.}
+Theorem~1 of Paper~I states a polynomial-time reduction from parameterised reachability under TSO with an ADT~$A$ to state reachability for register machines with one instance of~$A$.
+The construction simulates the pivot abstraction, in which a sequence of providers each simulate a fresh process.
+When the simulation moves to the next provider, the ADT value must therefore be reset to its initial value.
+The register machine, however, accesses its single ADT instance only through the operations of~$A$, and in general it cannot reset it.
+The construction resets the registers but not the ADT, so the next provider continues with the previous provider's ADT value.
+This is unsound.
+For example, let $A$ be a counter and let the process either execute $\mathsf{inc}$ followed by a write of $(x,1)$, or execute $\mathsf{dec}$ followed by a move to the target state.
+In the parameterised system, every process starts with counter value~$0$, so $\mathsf{dec}$ is never enabled and the target is unreachable.
+In the register machine, with first-update sequence $\omega = (x,1)$, the first provider increments the counter and writes $(x,1)$; the second provider then finds the counter at~$1$, executes $\mathsf{dec}$ and reaches the target.
+
+\textbf{Correction.}
+In the pivot semantics, the initial view of the $k$-th provider depends only on the first-update sequence~$\omega$ and on~$k$; everything else, including the ADT value, starts from its initial value.
+The providers are therefore independent once $\omega$ is fixed.
+The target is reachable if and only if there exist $\omega$ and $K \le |\omega| + 1$ such that, for each $k < K$, the $k$-th provider, started from its initial view, can write the message of rank~$k$ in~$\omega$, and the $K$-th provider can reach the target.
+Each of these conditions is a state-reachability question for a register machine of polynomial size with one fresh instance of~$A$: the construction of Section~6.1, restricted to a single provider.
+Enumerating~$\omega$ in polynomial space yields a polynomial-space Turing reduction from parameterised reachability under TSO with~$A$ to register-machine reachability with~$A$, with queries of polynomial size.
+For ADTs whose own operations can restore the initial value, the original construction can be repaired directly by a reset gadget, and the polynomial-time reduction holds as stated.
+Examples are counters (decrement until $\mathsf{isZero}$ succeeds) and stacks (pop until $\mathsf{isEmpty}$ succeeds).
+
+\textbf{Consequences.}
+For general ADTs, Theorem~1 holds with ``polynomial-time reduction'' replaced by ``polynomial-space Turing reduction''.
+Theorem~2, the reduction from register machines to parameterised TSO, is unaffected, and so are all lower bounds.
+Both problems are \cl{PSpace}-hard for every ADT.
+Hence every complexity class used for the upper bounds is preserved: \cl{PSpace}, \cl{ExpTime}, \cl{ExpSpace}, $2$-\cl{ExpTime}, the higher-order bounds, and decidability for well-structured ADTs.
+All results of Paper~I (Theorems~3--7) and Table~5.1 remain valid.
+The result for weak counters is obtained via counters, as in the proof of Theorem~3.
+
+\end{document}
